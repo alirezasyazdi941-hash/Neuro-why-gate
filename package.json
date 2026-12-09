@@ -1,0 +1,8 @@
+{
+  "name": "ycca-neuromem-unified-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first modular cognitive agent combining YCCA routing and NeuroMem multi-layer memory.",
+  "scripts": {"test": "node --test *.test.js", "serve": "python3 -m http.server 8080"}
+}

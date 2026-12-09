@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101514">
+  <meta name="description" content="هسته شناختی ترکیبی YCCA و NeuroMem؛ حافظه چندلایه، بازیابی، محاسبه امن و فراشناخت، کاملاً محلی.">
+  <title>YCCA × NeuroMem — Unified Cognitive Agent</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">Y×N</div><div><h1>Unified Cognitive Agent</h1><p>YCCA Cognitive Core <span>×</span> NeuroMem Memory Engine</p></div></div>
+    <div class="status"><i></i><span id="runtimeStatus">موتور محلی فعال</span></div>
+  </header>
+  <main>
+    <section class="hero panel">
+      <div><div class="eyebrow">LOCAL · MODULAR · EXPLAINABLE</div><h2>عامل شناختی ترکیبی</h2><p>مسیریابی، بازیابی دانش، حافظه رویدادی و معنایی، تصمیم‌گیری و کنترل اطمینان در یک چرخه یکپارچه.</p></div>
+      <div class="hero-stats"><div><b id="statMem">0</b><small>خاطره</small></div><div><b id="statSem">0</b><small>مفهوم معنایی</small></div><div><b id="statDay">0</b><small>چرخه خواب</small></div></div>
+    </section>
+
+    <section class="grid-main">
+      <section class="panel ask-panel">
+        <div class="section-head"><div><div class="eyebrow">01 / COGNITIVE LOOP</div><h2>پرسش از عامل</h2></div><span class="chip">YCCA CORE</span></div>
+        <label class="sr-only" for="question">پرسش</label>
+        <textarea id="question" rows="3" placeholder="مثلاً: ۱۲ × (۳ + ۴) یا پایتخت فرانسه کجاست؟"></textarea>
+        <div class="controls"><label class="threshold">آستانه اطمینان <input id="threshold" type="number" min="0.1" max="0.95" step="0.05" value="0.55"></label><label class="threshold">دروازه «چرا» <select id="whyMode"><option value="always">همیشه</option><option value="adaptive">تطبیقی</option><option value="off">خاموش</option></select></label><button id="askBtn" class="primary">تحلیل و پاسخ <span>↵</span></button></div>
+        <div id="answer" class="answer empty">پرسش خود را وارد کنید تا مسیر شناختی اجرا شود.</div>
+        <div id="feedback" class="feedback hidden"><button id="correctBtn" class="soft">✓ پاسخ درست بود</button><button id="wrongBtn" class="soft">✕ پاسخ نادرست بود</button><input id="correctionText" type="text" placeholder="پاسخ صحیح را آموزش بده…"><button id="teachBtn" class="soft">آموزش</button></div>
+        <p id="whyStats" class="sub"></p>
+      </section>
+      <section class="panel trace-panel">
+        <div class="section-head"><div><div class="eyebrow">02 / TRANSPARENCY</div><h2>ردّ پردازش</h2></div><span class="chip muted-chip">TRACE</span></div>
+        <div id="trace" class="trace-list"><p class="muted">پس از ارسال پرسش، مراحل تصمیم‌گیری اینجا نمایش داده می‌شود.</p></div>
+      </section>
+    </section>
+
+    <section class="panel memory-panel">
+      <div class="section-head"><div><div class="eyebrow">03 / NEUROMEM ENGINE</div><h2>حافظه و یادگیری</h2><p class="sub">ثبت تجربه، بازیابی شباهت‌محور و تثبیت انتخابی در چرخه خواب</p></div><span class="chip memory-chip">MEMORY SYSTEM</span></div>
+      <div class="memory-inputs">
+        <input id="memoryText" type="text" placeholder="یک خاطره یا واقعیت برای ذخیره بنویسید…">
+        <label class="importance">اهمیت <input id="importance" type="number" min="0" max="10" value="5"></label>
+        <button id="saveMemory" class="primary">ثبت در حافظه</button>
+      </div>
+      <div class="memory-inputs recall-row"><input id="recallQuery" type="text" placeholder="در حافظه چه چیزی را جست‌وجو کنم؟"><button id="recallBtn" class="soft">بازیابی</button><button id="sleepBtn" class="sleep">☾ چرخه خواب</button><button id="exportBtn" class="soft">خروجی پشتیبان</button><button id="importBtn" class="soft">ورود پشتیبان</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+      <div id="recallResults" class="recall-results"><p class="muted">نتایج بازیابی در این بخش نمایش داده می‌شوند.</p></div>
+      <div class="memory-columns">
+        <article class="memory-card"><div class="memory-title"><h3>حافظه کاری</h3><span id="wmCount">0/7</span></div><div id="workingList" class="memory-list"></div></article>
+        <article class="memory-card"><div class="memory-title"><h3>حافظه رویدادی</h3><span id="epCount">0</span></div><div id="episodicList" class="memory-list"></div></article>
+        <article class="memory-card"><div class="memory-title"><h3>حافظه معنایی</h3><span id="semCount">0</span></div><div id="semanticList" class="memory-list"></div></article>
+      </div>
+    </section>
+
+    <section class="grid-bottom">
+      <section class="panel knowledge-panel">
+        <div class="section-head"><div><div class="eyebrow">04 / KNOWLEDGE BASE</div><h2>دانش صریح</h2></div><span class="chip">BM25</span></div>
+        <div class="inline-form"><input id="knowledgeText" type="text" placeholder="یک واقعیت قابل بازیابی اضافه کنید…"><button id="addKnowledge" class="soft">افزودن</button></div>
+        <div id="knowledgeList" class="knowledge-list"></div>
+      </section>
+      <section class="panel benchmark-panel">
+        <div class="section-head"><div><div class="eyebrow">05 / EVALUATION</div><h2>ارزیابی داخلی</h2></div><span class="chip">DETERMINISTIC</span></div>
+        <p class="sub">مجموعه آزمون کوچک و دست‌ساز؛ برای مقایسه مهندسی، نه اثبات علمی.</p>
+        <button id="benchmarkBtn" class="soft">اجرای آزمون‌های پایه</button>
+        <div id="benchmarkResults" class="benchmark-results"><p class="muted">هنوز آزمونی اجرا نشده است.</p></div>
+      </section>
+    </section>
+    <footer><span>YCCA × NeuroMem · Unified Cognitive Architecture</span><span>Local-first · No API · No language model</span></footer>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
